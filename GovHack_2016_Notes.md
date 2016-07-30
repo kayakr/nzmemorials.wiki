@@ -141,7 +141,61 @@ Lewin Ernest H
 -> "Lewin Ernest Herbert"
 
 ```
-http://api.aucklandmuseum.com/v1/search/cenotaph/am:MilitaryPerson/_search?api_key=$APIKEY&fields=am_givenName.foaf_fullName^2,am_givenName.foaf_firstName,am_givenName.foaf_familyName,am_displayNotes&q=(am_givenName.foaf_familyName:Lewin AND am_givenName.foaf_firstName:(Ernest H))
+http://api.aucklandmuseum.com/v1/search/cenotaph/am:MilitaryPerson/_search?api_key=$API_KEY&fields=am_givenName.am_fullName,am_givenName.foaf_firstName,am_givenName.foaf_familyName,am_displayNotes,am_discharge.am_conflict,am_discharge.am_rankLastHeld.rdf_value,am_discharge.am_unitLast.rdf_value,am_death.am_dateOfDeath,am_death.am_placeOfDeath&q=(am_givenName.foaf_familyName:Lewin AND am_givenName.foaf_firstName:Ernest H)
+```
+
+Result:
+```json
+{
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 5,
+    "successful": 5,
+    "failed": 0
+  },
+  "hits": {
+    "total": 1,
+    "max_score": 6.9849358,
+    "hits": [
+      {
+        "_index": "cenotaph-2015-12-29-1",
+        "_type": "am:MilitaryPerson",
+        "_id": "am:person/C8740",
+        "_score": 6.9849358,
+        "fields": {
+          "am_givenName.foaf_firstName": [
+            "Ernest Herbert"
+          ],
+          "am_discharge.am_rankLastHeld.rdf_value": [
+            "Gunner"
+          ],
+          "am_death.am_placeOfDeath": [
+            "France"
+          ],
+          "am_displayNotes": [
+            "Ernest Lewin was the son of James and Martha Lewin. Native of England."
+          ],
+          "am_discharge.am_conflict": [
+            "WW1"
+          ],
+          "am_givenName.am_fullName": [
+            "Lewin Ernest Herbert"
+          ],
+          "am_discharge.am_unitLast.rdf_value": [
+            "New Zealand Field Artillery"
+          ],
+          "am_givenName.foaf_familyName": [
+            "Lewin"
+          ],
+          "am_death.am_dateOfDeath": [
+            "09 Jan 1918"
+          ]
+        }
+      }
+    ]
+  }
+}
 ```
 
 Moore John R
