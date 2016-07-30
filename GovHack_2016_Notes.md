@@ -50,14 +50,14 @@ Setup
   * `php5-mcrypt`
   * `php5-curl`
   * `php5-gd`
-* Drupal 7.50 install: uid1:tups78@kiln - blocked; use david.catalyst + jhunt.catalyst
+* Drupal 7.50 install: uid1 blocked; use other administrator accts.
 * `drush en -y rest_server - https://www.drupal.org/documentation/modules/services`
 * `drush ev "variable_set('drupal_all_databases_are_utf8mb4',TRUE)"`
 * `drush dis toolbar overlay`
 * `drush en -y admin_menu admin_menu_toolbar`
 * `drush en -y migrate migrate_ui querypath`
 * `drush en -y memorial memorialapi`
-* `drush vset memorials_xml_folder /vagrant/` (or whatever else)
+* `drush vset memorials_xml_folder $XML_FOLDER` (or whatever else)
 
 API Notes
 ---------
